@@ -123,3 +123,59 @@ Não publique o servidor diretamente na internet. Não versione pesos, arquivos 
 - **Próximas etapas** — validação real no Windows, testes automatizados, persistência opcional, configuração modular, monitoramento de recursos e integração segura com VPS.
 
 Status: protótipo inicial; a integração ainda precisa ser testada no notebook de destino.
+
+
+## Comandos rápidos e solução de erros (Windows)
+
+Copie **somente** o comando dentro de cada bloco. Não copie o prompt `PS C:\>` nem a saída exibida pelo terminal.
+
+### Verificar a versão
+
+```powershell
+ollama --version
+```
+
+### Confirmar a configuração do SSD
+
+```powershell
+[Environment]::GetEnvironmentVariable("OLLAMA_MODELS","User")
+```
+
+O resultado esperado é `D:\IA\Ollama\Models`. Caso esteja vazio, execute a etapa 1 e reinicie o Ollama.
+
+### Baixar Dolphin 3.0
+
+```powershell
+ollama pull dolphin3:8b
+```
+
+Aguarde a mensagem de sucesso. Para confirmar a localização e abrir a pasta dos modelos:
+
+```powershell
+Get-ChildItem "D:\IA\Ollama\Models" -Force
+explorer "D:\IA\Ollama\Models"
+```
+
+Devem existir as pastas `blobs` e `manifests` após o download. Para mudar de diretório no PowerShell, use:
+
+```powershell
+Set-Location "D:\IA\Ollama\Models"
+```
+
+### Testar a IA local
+
+```powershell
+ollama run dolphin3:8b
+```
+
+Digite uma mensagem no prompt do Ollama. Para sair da conversa, digite `/bye`.
+
+### Erros comuns
+
+| Mensagem | Causa | Correção |
+|---|---|---|
+| Caminho não reconhecido como cmdlet | Foi digitado somente o endereço da pasta. | Use `explorer` ou `Set-Location` seguido do caminho entre aspas. |
+| unknown command "version" | Foi colada a saída do terminal no lugar do comando. | Execute `ollama --version`. |
+| Modelo armazenado no disco C: | Ollama pode ter iniciado antes da configuração. | Encerre o aplicativo na bandeja e abra-o novamente após definir OLLAMA_MODELS. |
+
+> Atualização: o repositório agora é público. Não é necessário autenticar-se no GitHub para clonar por HTTPS.
