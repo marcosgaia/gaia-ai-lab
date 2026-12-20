@@ -179,3 +179,33 @@ Digite uma mensagem no prompt do Ollama. Para sair da conversa, digite `/bye`.
 | Modelo armazenado no disco C: | Ollama pode ter iniciado antes da configuração. | Encerre o aplicativo na bandeja e abra-o novamente após definir OLLAMA_MODELS. |
 
 > Atualização: o repositório agora é público. Não é necessário autenticar-se no GitHub para clonar por HTTPS.
+
+
+## Catálogo ampliado de modelos Ollama
+
+Opções locais para o notebook com 16 GB de RAM. Os modelos maiores podem apresentar lentidão, especialmente na CPU. Execute um modelo por vez. Consulte a [biblioteca oficial](https://ollama.com/library).
+
+| Modelo | Comando para baixar | Especialidade |
+|---|---|---|
+| [Dolphin 3.0 8B](https://ollama.com/library/dolphin3) | `ollama pull dolphin3:8b` | Uso geral, menos filtros |
+| [DeepSeek R1 8B](https://ollama.com/library/deepseek-r1) | `ollama pull deepseek-r1:8b` | Raciocínio lógico |
+| [Qwen 3.5 4B](https://ollama.com/library/qwen3.5) | `ollama pull qwen3.5:4b` | Multimodal: texto e imagem |
+| [Qwen 2.5 Coder 7B](https://ollama.com/library/qwen2.5-coder) | `ollama pull qwen2.5-coder:7b` | Programação |
+| [Gemma 4 E2B](https://ollama.com/library/gemma4) | `ollama pull gemma4:e2b` | Texto, imagem e áudio |
+| [Llama 3 8B](https://ollama.com/library/llama3) | `ollama pull llama3:8b` | Assistente geral |
+| [Mistral 7B](https://ollama.com/library/mistral) | `ollama pull mistral:7b` | Texto e programação |
+| [Phi-3 Mini](https://ollama.com/library/phi3) | `ollama pull phi3:mini` | Modelo leve |
+
+### Consultar e executar os modelos
+
+```powershell
+ollama list
+```
+
+Para iniciar o Qwen 3.5, depois de baixá-lo:
+
+```powershell
+ollama run qwen3.5:4b
+```
+
+O catálogo acima está documentado para uso pelo terminal. A interface Gaia AI Lab v0.1.0 oferece conversas apenas com Dolphin 3.0, DeepSeek R1 e DeepSeek V4.1 Flash Cloud. A integração dos demais modelos será uma evolução futura; as listas de modelos devem ser centralizadas e sincronizadas entre interface e servidor.
