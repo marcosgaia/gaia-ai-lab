@@ -8,7 +8,12 @@ from urllib.error import HTTPError, URLError
 HOST, PORT = "127.0.0.1", 8765
 OLLAMA = "http://127.0.0.1:11434"
 ROOT = Path(__file__).resolve().parent
-MODELS = {"dolphin3:8b", "deepseek-r1:8b", "deepseek-v4.1-flash:1214-cloud"}
+MODELS = {
+    "dolphin3:8b", "dolphin-mistral:7b", "deepseek-r1:8b",
+    "qwen3.5:4b", "qwen2.5-coder:7b", "gemma4:e2b",
+    "llama3:8b", "mistral:7b", "phi3:mini",
+    "deepseek-v4.1-flash:1214-cloud",
+}
 ORIGINS = {f"http://{HOST}:{PORT}", f"http://localhost:{PORT}"}
 
 class OllamaClient:
