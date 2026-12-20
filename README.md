@@ -209,3 +209,28 @@ ollama run qwen3.5:4b
 ```
 
 O catálogo acima está documentado para uso pelo terminal. A interface Gaia AI Lab v0.1.0 oferece conversas apenas com Dolphin 3.0, DeepSeek R1 e DeepSeek V4.1 Flash Cloud. A integração dos demais modelos será uma evolução futura; as listas de modelos devem ser centralizadas e sincronizadas entre interface e servidor.
+
+
+## Atualização v0.2.0-dev — Cyber Console
+
+- Tema cyber escuro, com verde elétrico, ciano e visual de terminal.
+- Dolphin 3.0 como modelo padrão; Dolphin Mistral 7B disponível entre os modelos locais.
+- Os oito modelos do catálogo acima e Dolphin Mistral agora são aceitos pelo servidor, além do DeepSeek V4.1 Flash Cloud opcional.
+- Consulta de modelos detectados, tamanho total informado pelo Ollama, modo local/nuvem e comandos de download copiáveis.
+- O aplicativo ainda não controla o PowerShell nem instala modelos automaticamente: os comandos são copiados para execução manual.
+
+```powershell
+ollama pull dolphin-mistral:7b
+```
+
+Se o projeto já estiver clonado, atualize-o:
+
+```powershell
+Set-Location 'D:\IA\Gaia-AI-Lab'
+git pull --ff-only
+python server.py
+```
+
+Acesse http://127.0.0.1:8765. Se ainda não clonou, siga a etapa 5.
+
+**Nota:** as ilustrações anteriores mostram a v0.1.0. A versão Cyber é de desenvolvimento e necessita validação real no Windows. Modelos Uncensored oferecem menos recusas, mas não garantem ausência absoluta de filtros.
